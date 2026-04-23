@@ -1,0 +1,65 @@
+body {
+  font-family: 'Inter', sans-serif;
+  color: #1f2937;
+}
+
+.hero-section {
+  min-height: 88vh;
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.88), rgba(37, 99, 235, 0.72)),
+    url('https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1600&q=80') center/cover;
+}
+
+.hero-image {
+  max-height: 520px;
+  object-fit: cover;
+}
+
+.tracking {
+  letter-spacing: 0.15rem;
+}
+
+.section-title {
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.info-card,
+.resume-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.info-card h3,
+.resume-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.resume-item + .resume-item {
+  margin-top: 1.5rem;
+}
+
+.muted-text {
+  color: #6b7280;
+}
+
+.project-card {
+  border-radius: 20px;
+}
+
+.footer-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+.profile-pic {
+  max-width: 100%;
+  height: auto;
+  border-radius: 50%; /* Optional: for a circular portrait */
+}

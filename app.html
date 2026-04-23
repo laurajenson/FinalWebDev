@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adventure Day Simulator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #eef6ff, #f7fbf5);
+      color: #1f2937;
+    }
+    .app-shell {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+    h1, h2 { margin-top: 0; }
+    .subtitle { color: #4b5563; }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin: 24px 0;
+    }
+    .card {
+      border: 1px solid #dbe4f0;
+      border-radius: 18px;
+      padding: 18px;
+      background: #f9fbff;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    select, input[type="range"], button {
+      width: 100%;
+    }
+    select, button {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+    }
+    button {
+      background: #1d4ed8;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover { opacity: 0.92; }
+    .secondary-btn {
+      background: #0f766e;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .stat-box {
+      background: #eff6ff;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-box span {
+      display: block;
+      font-size: 1.7rem;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    .progress-wrap {
+      margin-top: 24px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 20px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.4s ease;
+    }
+    .log {
+      margin-top: 24px;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 180px;
+    }
+    .log-entry {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .log-entry:last-child { border-bottom: none; }
+    .nav-links {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      background: #e0ecff;
+      color: #1e3a8a;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <h1>Adventure Day Simulator</h1>
+    <p class="subtitle">Plan your ideal day, run the simulation, and see how your choices affect your energy, fun, and success score.</p>
+
+    <div class="controls">
+      <div class="card">
+        <label for="adventureType">Adventure type</label>
+        <select id="adventureType">
+          <option value="hike">Mountain Hike</option>
+          <option value="city">City Explore Day</option>
+          <option value="roadtrip">Road Trip</option>
+          <option value="beach">Beach Day</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <label for="energy">Starting energy</label>
+        <input type="range" id="energy" min="40" max="100" value="78">
+        <p id="energyValue">78</p>
+      </div>
+
+      <div class="card">
+        <label for="budget">Budget level</label>
+        <select id="budget">
+          <option value="low">Low Budget</option>
+          <option value="medium" selected>Medium Budget</option>
+          <option value="high">High Budget</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="simulateBtn">Run Simulation</button>
+    <button id="resetBtn" class="secondary-btn">Reset</button>
+
+    <div class="stats-grid">
+      <div class="stat-box">Energy Left <span id="energyLeft">--</span></div>
+      <div class="stat-box">Fun Score <span id="funScore">--</span></div>
+      <div class="stat-box">Money Left <span id="moneyLeft">--</span></div>
+      <div class="stat-box">Adventure Rating <span id="rating">--</span></div>
+    </div>
+
+    <div class="progress-wrap">
+      <h2>Day Progress</h2>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="log" id="logBox">
+      <div class="log-entry">Your adventure summary will appear here.</div>
+    </div>
+
+    <div class="nav-links">
+      <a href="scratch.html">Back to Scratch Page</a>
+      <a href="index.html">Back to Portfolio</a>
+    </div>
+  </div>
+
+  <script>
+    const energySlider = document.getElementById('energy');
+    const energyValue = document.getElementById('energyValue');
+    const simulateBtn = document.getElementById('simulateBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const progressFill = document.getElementById('progressFill');
+    const logBox = document.getElementById('logBox');
+
+    energySlider.addEventListener('input', () => {
+      energyValue.textContent = energySlider.value;
+    });
+
+    function randomChoice(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    simulateBtn.addEventListener('click', () => {
+      const type = document.getElementById('adventureType').value;
+      let energy = parseInt(document.getElementById('energy').value);
+      const budget = document.getElementById('budget').value;
+
+      let money = budget === 'low' ? 40 : budget === 'medium' ? 90 : 160;
+      let fun = 40;
+      let logs = [];
+      let progress = 0;
+
+      const scenarioMap = {
+        hike: [
+          'You found an amazing overlook and stopped for photos.',
+          'The trail got steep, but the view made it worth it.',
+          'You met another hiker who gave you a shortcut tip.'
+        ],
+        city: [
+          'You discovered a cute café and tried something new.',
+          'A local event made the city feel extra fun today.',
+          'You found a bookstore and stayed longer than expected.'
+        ],
+        roadtrip: [
+          'A random roadside stop became the best part of the trip.',
+          'Your playlist carried the whole drive.',
+          'You took a scenic detour and it paid off.'
+        ],
+        beach: [
+          'The weather was perfect and the water was calm.',
+          'You stayed longer than planned because it was so relaxing.',
+          'A sunset moment made the whole day feel worth it.'
+        ]
+      };
+
+      const eventOne = randomChoice(scenarioMap[type]);
+      const luckyBonus = Math.floor(Math.random() * 26) + 5;
+      const surpriseCost = Math.floor(Math.random() * 21) + 5;
+      const energyLoss = Math.floor(Math.random() * 25) + 15;
+
+      logs.push(`Start: You chose a ${type} adventure with a ${budget} budget.`);
+      progress = 25;
+      logs.push(`Morning: ${eventOne}`);
+
+      fun += luckyBonus;
+      energy -= Math.floor(energyLoss / 2);
+      money -= surpriseCost;
+      progress = 60;
+
+      logs.push(`Midday: You spent $${surpriseCost} on food, tickets, or extras.`);
+      logs.push(`Afternoon: Your energy dropped by ${energyLoss}, but your fun score went up by ${luckyBonus}.`);
+
+      energy -= Math.ceil(energyLoss / 2);
+      const finalBoost = Math.floor(Math.random() * 16) + 5;
+      fun += finalBoost;
+      progress = 100;
+
+      let rating = 'Solid Day';
+      if (fun >= 75 && energy > 20) rating = 'Amazing Day';
+      else if (fun < 55 || energy < 15) rating = 'Chaotic but Memorable';
+
+      document.getElementById('energyLeft').textContent = Math.max(energy, 0);
+      document.getElementById('funScore').textContent = fun;
+      document.getElementById('moneyLeft').textContent = `$${Math.max(money, 0)}`;
+      document.getElementById('rating').textContent = rating;
+      progressFill.style.width = progress + '%';
+
+      logs.push(`Evening: You got one last mood boost of +${finalBoost}.`);
+      logs.push(`Final Rating: ${rating}`);
+
+      logBox.innerHTML = logs.map(item => `<div class="log-entry">${item}</div>`).join('');
+    });
+
+    resetBtn.addEventListener('click', () => {
+      document.getElementById('adventureType').value = 'hike';
+      document.getElementById('budget').value = 'medium';
+      document.getElementById('energy').value = 78;
+      energyValue.textContent = '78';
+      document.getElementById('energyLeft').textContent = '--';
+      document.getElementById('funScore').textContent = '--';
+      document.getElementById('moneyLeft').textContent = '--';
+      document.getElementById('rating').textContent = '--';
+      progressFill.style.width = '0%';
+      logBox.innerHTML = '<div class="log-entry">Your adventure summary will appear here.</div>';
+    });
+  </script>
+</body>
+</html>
