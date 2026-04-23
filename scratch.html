@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Favorite Adventures | Scratch Page</title>
+  <link rel="stylesheet" href="assets/scratch-style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="top-banner">
+      <h1 id="top">My Favorite Adventures</h1>
+      <p>This page was built from scratch without Bootstrap. It highlights things I love about travel, hiking, and trying new experiences.</p>
+      <a class="nav-button" href="index.html">Back to Professional Pages</a>
+      <a class="nav-button" href="app.html">Open Interactive App</a>
+    </div>
+
+    <div class="content-row">
+      <div class="content-box left-box">
+        <h2>Why I Love Adventures</h2>
+        <p>I like adventures because they push me out of my comfort zone, help me make memories, and usually turn into the stories I remember most later.</p>
+
+        <h3>Adventure Bucket List</h3>
+        <ol>
+          <li>Outdoor goals
+            <ul>
+              <li>Hike a glacier trail in Iceland</li>
+              <li>See the northern lights</li>
+              <li>Run a race in a new city</li>
+            </ul>
+          </li>
+          <li>Travel goals
+            <ul>
+              <li>Visit more national parks</li>
+              <li>Try local food in every place I go</li>
+              <li>Create a real photo journal from each trip</li>
+            </ul>
+          </li>
+          <li>Personal goals
+            <ul>
+              <li>Be more spontaneous</li>
+              <li>Talk to more new people</li>
+              <li>Say yes to experiences that scare me a little</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="content-box middle-box">
+        <h2>Favorite Travel Inspiration</h2>
+        <img src="assets/lights.png" alt="Northern Lights" class="feature-image">
+        <p>This is the kind of place that makes me want to go outside, explore more, and remember how much there is to see in the world.</p>
+        <p><a href="#video-section">Jump to my travel video</a></p>
+      </div>
+
+      <div class="content-box right-box">
+        <h2>Quick Facts</h2>
+        <ul>
+          <li>Best adventure season: summer and fall</li>
+          <li>Favorite scenery: mountains, waterfalls, coastal views</li>
+          <li>Must-have items: water bottle, good shoes, snacks, layers</li>
+          <li>Best part: the feeling after doing something hard</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="video-box" id="video-section">
+      <h2>Adventure Video</h2>
+      <p>This embedded YouTube video is included as part of the assignment requirements.</p>
+      <div class="video-wrapper">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Scxs7L0vhZ4?si=s04JeSc08a1UHLsm" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+
+    <div class="tableau-box">
+      <h2>Interactive Tableau Visualization</h2>
+      <p>This is a live embedded Tableau graph, not just a screenshot.</p>
+      <div class='tableauPlaceholder' id='viz1713800000000' style='position: relative'>
+        <noscript><a href='#'><img alt='Tableau graph' src='https://public.tableau.com/static/images/Re/RegionalSampleWorkbook/College/1_rss.png' style='border: none' /></a></noscript>
+        <object class='tableauViz' style='display:none;'>
+          <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+          <param name='embed_code_version' value='3' />
+          <param name='site_root' value='' />
+          <param name='name' value='RegionalSampleWorkbook/College' />
+          <param name='tabs' value='no' />
+          <param name='toolbar' value='yes' />
+          <param name='static_image' value='https://public.tableau.com/static/images/Re/RegionalSampleWorkbook/College/1.png' />
+          <param name='animate_transition' value='yes' />
+          <param name='display_static_image' value='yes' />
+          <param name='display_spinner' value='yes' />
+          <param name='display_overlay' value='yes' />
+          <param name='display_count' value='yes' />
+          <param name='language' value='en-US' />
+        </object>
+      </div>
+    </div>
+  </div>
+
+  <script type='text/javascript'>
+    var divElement = document.getElementById('viz1713800000000');
+    var vizElement = divElement.getElementsByTagName('object')[0];
+    vizElement.style.width = '100%';
+    vizElement.style.height = '727px';
+    var scriptElement = document.createElement('script');
+    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+  </script>
+</body>
+</html>
